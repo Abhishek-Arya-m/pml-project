@@ -1,0 +1,30 @@
+title: "Prediction Assignment Writeup"
+author: "Abhishek Arya"
+date: "14 January 2026"
+output: html_document
+
+## Overview
+
+In this project, the goal is to predict the manner in which participants performed barbell lifts using accelerometer data. The response variable is `classe`, which has five possible levels (A–E). A Random Forest model was trained to perform the classification.
+
+## Data Processing
+
+The training and testing datasets were loaded from the provided course links. Columns containing missing values in either dataset were removed. Additionally, the first seven identifier columns were excluded from analysis. After cleaning, the response variable `classe` was converted to a factor.
+
+## Model Training
+
+The cleaned training dataset was split into 70% training and 30% validation sets. A Random Forest classifier was trained using the training partition. This method was chosen due to its high accuracy and robustness for classification tasks.
+
+## Model Evaluation
+
+The model was evaluated on the validation set using a confusion matrix. The achieved accuracy was approximately 99.47%, indicating a very low expected out-of-sample error of about 0.53%.
+
+## Test Predictions
+
+The trained model was applied to the 20 provided test cases. The final predictions were:
+
+B, A, B, A, A, E, D, B, A, A, B, C, B, A, E, E, A, B, B, B.
+
+## Conclusion
+
+The Random Forest model performed exceptionally well on this classification task. The high validation accuracy suggests strong predictive performance on unseen data.
